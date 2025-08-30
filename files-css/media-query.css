@@ -1,0 +1,29 @@
+/* Start Media Query */
+
+@media only screen and (min-width: 375px) {
+    .title-card {
+        font-size: 1rem;
+    }
+
+    .font-my-span {
+        font-size: 1rem;
+    }
+}
+
+@media only screen and (min-width: 576px) {}
+
+@media only screen and (min-width: 768px) {
+    .title-card {
+        font-size: 1.75rem;
+    }
+
+    .font-my-span {
+        font-size: 1.25rem;
+    }
+}
+
+@media only screen and (min-width: 992px) {}
+
+@media only screen and (min-width: 1200px) {}
+
+/* End Media Query */

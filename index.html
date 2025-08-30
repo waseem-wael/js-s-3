@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Assignment 3</title>
+
+    <!-- google font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Edu+NSW+ACT+Cursive:wght@400..700&display=swap"
+        rel="stylesheet">
+    <!-- font awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- bootstrap css -->
+    <link rel="stylesheet" href="files-css/bootstrap.min.css">
+    <!-- main css -->
+    <link rel="stylesheet" href="files-css/main.css">
+    <!-- css media -->
+    <link rel="stylesheet" href="files-css/media-query.css">
+
+</head>
+
+<body>
+
+
+    <section id="crud-system" class=" bg-light ">
+        <div class="container py-5  ">
+            <h1 class=" title-crud fs-1 fw-bold text-center">Boo<span class="text-primary">k</span>mar<span class="text-primary">k</span>er</h1>
+
+            <div class="row justify-content-center ">
+
+                <div class="p-4 mt-5 shadow-lg rounded-4 col-10">
+                    <div class="d-flex align-items-center ">
+                        <i class="fa-solid fa-bookmark fs-3 text-primary"></i>
+                        <h3 class="title-card my-0 ms-2">Bookmark your favorite sites site <span class="text-start text-anima text-capitalize text-primary font-my-span"></span></h3>
+                    </div>
+                    <div id="form" class="py-5">
+                        <div class="my-input my-4">
+                            <div class="title-my-input d-flex align-items-center ms-1 m-2">
+                                <i class="fa-solid fa-book-bookmark me-1"></i>
+                                <p class="fs-6 fw-semibold mb-0">Set Name</p>
+                                <!-- <i class="fa-solid fa-angle-down fa-bounce text-primary"></i> -->
+                            </div>
+                            <div class="form-floating mb-3">
+                                <input oninput="validatName()" type="text" class="form-control" id="nameBookMark" placeholder="name@example.com">
+                                <label for="nameBookMark">Set Name </label>
+                                <p id="alertNameMessage" class="alert alert-danger my-2 d-none">Enter a name that is at least 3 and at most 12 characters long</p>
+                            </div>
+                        </div>
+                        <div class="my-input my-4">
+                            <div class="title-my-input d-flex align-items-center ms-1 m-2">
+                                <i class="fa-solid fa-link me-1 "></i>
+                                <p class="fs-6 fw-semibold mb-0">Set URL</p>
+                                <!-- <i class="fa-solid fa-angle-down fa-bounce text-primary"></i> -->
+                            </div>
+                            <div class="form-floating mb-3">
+                                <input oninput="validatLink()" type="text" class="form-control" id="urlBookMark" placeholder="name@example.com">
+                                <label for="urlBookMark">Set URL </label>
+                                <p id="alertLinkMessage" class="alert alert-danger my-2 d-none">The link must be 4 to 14 characters long and end with .com & .net & .org & .io & .eg & .online</p>
+                            </div>
+                        </div>
+                        <div class="text-center my-submit">
+                            <button onclick="addWebsite()" type="button" class="btn btn-outline-primary fw-bold fs-6 px-5">Add Website <i class="fa-solid fa-box fa-bounce"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <div id="myLayer" class="my-layer-cont  d-flex justify-content-center align-items-center d-none">
+        <div class="box bg-white p-5 rounded-3 position-relative">
+            <i id="closeIcon" class="fa-solid fa-xmark"></i>
+            <div class="text-center mb-4">
+                <p><i class="fa-solid fa-triangle-exclamation fa-shake text-warning fs-3"></i></p>
+                <span class="fs-5 fw-semibold ">Something is wrong, Please follow the rules below :</span>
+            </div>
+            <div>
+                <div class="d-flex align-items-center ">
+                    <i class="fa-solid fa-book-bookmark me-2"></i>
+                    <p class="mb-0">Write a name of
+                        <span class="text-primary fw-semibold fs-5">3</span> to
+                        <span class="text-primary fw-semibold fs-5">12</span> letters.
+                    </p>
+                </div>
+                <div class="d-flex align-items-center ">
+                    <i class="fa-solid fa-link me-2 "></i>
+                    <p class="mb-0">Site URL must be a valid one 
+                        end with 
+                        <span class="text-primary fw-semibold fs-5">.com</span> & 
+                        <span class="text-primary fw-semibold fs-5">.net</span> & 
+                        <span class="text-primary fw-semibold fs-5">.org</span> & 
+                        <span class="text-primary fw-semibold fs-5">.io</span> & 
+                        <span class="text-primary fw-semibold fs-5">.eg</span> & 
+                        <span class="text-primary fw-semibold fs-5">.online</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <section id="information-crud" class=" mt-5">
+        <div class="container py-5">
+                <div class="cards-title text-center text-black mb-4">
+                    <h3 class="fs-4 fw-bold">Websites</h3>
+                </div>
+                <div id="groupCcards" class="group-cards row py-5 g-3">
+                    
+                </div>
+        </div>
+    </section>
+
+
+
+
+
+
+    <!-- bootstrap js -->
+    <script src="files-js/bootstrap.bundle.min.js"></script>
+    <!-- MAIN JS -->
+    <script src="files-js/main.js"></script>
+    <!-- animated text -->
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+    <script>
+        var typed = new Typed('.text-start', {
+            strings: ['Name ', 'Link '],
+            typeSpeed: 100, backSpeed: 100, loop: true
+        });
+    </script>
+
+</body>
+
+</html>
